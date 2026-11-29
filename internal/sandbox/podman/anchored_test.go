@@ -65,6 +65,104 @@ func TestWriteFileConcurrentSwapNeverEscapes(t *testing.T) {
 	}
 }
 
+// TestWriteFileSwapAfterOpenCannotEscape is the deterministic leg:
+// once the parent directory is held through the anchored walk, a
+// symlink swap of that directory cannot redirect a create through
+// the held descriptor — the bytes land in the originally opened
+// directory inode. Opening after a swap that escapes is a hard error.
+func TestWriteFileSwapAfterOpenCannotEscape(t *testing.T) {
+	base := t.TempDir()
+	rootfs := filepath.Join(base, "rootfs")
+	outside := filepath.Join(base, "outside")
+	work := filepath.Join(rootfs, "work")
+	stash := filepath.Join(rootfs, "work-stash")
+	if err := os.MkdirAll(work, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(outside, 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	// Open the parent through the anchored walk, then swap it for a
+	// symlink to the outside directory.
+	dir, err := openDirInRootfs(rootfs, "/work")
+	if err != nil {
+		t.Fatalf("openDirInRootfs: %v", err)
+	}
+	defer dir.Close()
+	if err := os.Rename(work, stash); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(outside, work); err != nil {
+		t.Fatal(err)
+	}
+	f, err := createFileInDir(dir, "out.txt")
+	if err != nil {
+		t.Fatalf("createFileInDir through held descriptor: %v", err)
+	}
+	if _, err := f.Write([]byte("anchored")); err != nil {
+		t.Fatalf("write through held descriptor: %v", err)
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Lstat(filepath.Join(outside, "out.txt")); err == nil {
+		t.Fatal("escape: bytes landed in the outside directory after the swap")
+	}
+	data, err := os.ReadFile(filepath.Join(stash, "out.txt"))
+	if err != nil || string(data) != "anchored" {
+		t.Fatalf("originally opened directory holds %q, %v; want the anchored write", data, err)
+	}
+
+	// Opening after the swap: a relative symlink escaping the rootfs
+	// is a hard error for both the directory walk and a create.
+	base2 := t.TempDir()
+	rootfs2 := filepath.Join(base2, "rootfs")
+	outside2 := filepath.Join(base2, "outside")
+	if err := os.MkdirAll(rootfs2, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(outside2, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("../outside", filepath.Join(rootfs2, "work")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := openDirInRootfs(rootfs2, "/work"); err == nil {
+		t.Fatal("openDirInRootfs through an escape symlink succeeded, want error")
+	}
+	if _, _, err := createFileInRootfs(rootfs2, "/work/out.txt"); err == nil {
+		t.Fatal("createFileInRootfs through an escape symlink succeeded, want error")
+	}
+	if _, err := os.Lstat(filepath.Join(outside2, "out.txt")); err == nil {
+		t.Fatal("escape: bytes landed outside after post-swap create")
+	}
+
+	// Production ReadFile is not redirected either: an absolute
+	// symlink planted at a component is reinterpreted rootfs-relative
+	// (usrmerge semantics), never followed to the host target.
+	base3 := t.TempDir()
+	rootfs3 := filepath.Join(base3, "rootfs")
+	outside3 := filepath.Join(base3, "outside")
+	if err := os.MkdirAll(rootfs3, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(outside3, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(outside3, "secret.txt"), []byte("host-secret"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(outside3, filepath.Join(rootfs3, "work")); err != nil {
+		t.Fatal(err)
+	}
+	s3 := &podmanSandbox{rootfs: rootfs3, id: "toctou-read"}
+	got, err := s3.ReadFile(context.Background(), "/work/secret.txt")
+	if err == nil {
+		t.Fatalf("ReadFile through a planted absolute symlink = %q, want error (host bytes must never flow back)", got)
+	}
+}
+
 // writeFileSwapRound runs one 500-iteration swap race on a fresh tree
 // and reports whether any bytes landed outside the rootfs.
 func writeFileSwapRound(t *testing.T) bool {
