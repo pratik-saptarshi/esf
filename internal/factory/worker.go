@@ -96,6 +96,12 @@ func NewRuntime(ctx context.Context, opts RuntimeOptions) (*Runtime, error) {
 		recon = resolvedRecon
 	}
 
+	// Sandbox telemetry (fork issue #20): decorate the final provider
+	// with the OTEL seam wrapper. WrapProvider returns the provider
+	// itself unless ESF_OTEL_FILE names a usable output file, so
+	// behaviour is unchanged when telemetry is not configured.
+	provider = sandbox.WrapProvider(provider)
+
 	artifactLimit := cfg.Limits.ArtifactBytes
 	if artifactLimit == 0 {
 		artifactLimit = artifacts.DefaultMaxArtifactBytes
@@ -118,7 +124,7 @@ func NewRuntime(ctx context.Context, opts RuntimeOptions) (*Runtime, error) {
 		Config:    cfg,
 		Provider:  provider,
 		Recon:     recon,
-		Repos:     repository.New(cfg.Repositories.Allowed, repository.WithLogger(log)),
+		Repos:     repository.New(cfg.Repositories.Allowed, repository.WithLocalPaths(cfg.Repositories.LocalPaths), repository.WithLogger(log)),
 		Harnesses: harnesses,
 		Profiles:  cfg.VerificationProfiles(),
 		Artifacts: artifactFactory,
@@ -251,9 +257,6 @@ func (r *Runtime) RunWorker(ctx context.Context) error {
 	})
 
 	w.RegisterWorkflowWithOptions(SoftwareChangeWorkflow, workflowRegistrationOptions())
-	w.RegisterWorkflow(ImprovementProbeWorkflow)
-	w.RegisterWorkflow(ImprovementSuiteWorkflow)
-	w.RegisterWorkflow(ImprovementTrialWorkflow)
 
 	// RegisterActivity panics on a bad method set, so it has no error return.
 	w.RegisterActivity(acts)
