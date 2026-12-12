@@ -376,6 +376,14 @@ func runStructuredDoctor(ctx context.Context, configPath, profile, output string
 		} else {
 			add("cube_data_tls", nil)
 		}
+		egress := factory.CheckCubeEgress(ctx, factory.EgressCheckOptions{})
+		if egress.Checked {
+			if len(egress.Problems) > 0 {
+				add("cube_egress", fmt.Errorf("%s", strings.Join(egress.Problems, "; ")))
+			} else {
+				add("cube_egress", nil)
+			}
+		}
 		names := make([]string, 0, len(cfg.Harnesses))
 		for name := range cfg.Harnesses {
 			names = append(names, name)
@@ -383,7 +391,7 @@ func runStructuredDoctor(ctx context.Context, configPath, profile, output string
 		sort.Strings(names)
 		for _, name := range names {
 			h := cfg.Harnesses[name]
-			if h.Type == "opencode" || h.Type == "unreal" || h.Type == "pi" || h.Type == "claude" || h.Type == "codex" {
+			if h.Type == "opencode" || h.Type == "pi" || h.Type == "prime" || h.Type == "claude" || h.Type == "codex" {
 				var e error
 				if !h.Preinstalled || len(h.Packages) != 0 {
 					e = fmt.Errorf("use a digest-pinned agent in the versioned Cube template without per-run package installs")
