@@ -18,24 +18,6 @@ proxy_scheme    = "https"
 idle_timeout    = "60m"
 request_timeout = "60s"
 
-# ── Podman container sandbox ─────────────────────────────────────────
-# Used when [sandbox] provider is "podman" or "auto". Build the
-# template image from templates/podman/ in the ESF repository; see
-# templates/podman/README.md for the full operator guide.
-# NOTE: runs on this provider also need --sandbox-template <image>:
-# a run's sandbox template defaults to [cube] template_id, and the
-# image key below applies only when the run's template is empty.
-[podman]
-# image = "localhost/esf-template:debian13-node24"
-# network = "host"
-# cgroup_manager = "cgroupfs"
-# storage_root = ""
-# run_root = ""
-# binary = "podman"
-# state_dir = "" (defaults to <storage.data_dir>/podman-sandboxes)
-# command_output_bytes = 4194304
-# request_timeout = "60s"
-
 [temporal]
 host_port  = "temporal.example.org:7233"
 tls        = true
@@ -54,13 +36,6 @@ task_queue = "factory"
 data_dir = "/var/lib/esf/factory"
 
 [sandbox]
-# Sandbox provider selection: "cubesandbox" (the default — KVM via
-# CubeSandbox), "podman" (containers), or "auto". With provider = "auto"
-# the worker probes the environment at startup: cubesandbox when it is
-# configured and reachable, otherwise podman, and fails closed when
-# neither backend is usable. Hosts without KVM (no /dev/kvm) should set
-# provider = "auto" or "podman".
-# provider = "cubesandbox"
 # Use a versioned Cube template with pinned Git, CA certificates, sha256sum,
 # head, mkfifo, and the configured agent binaries. Empty avoids network package
 # installation for every run. A development template may opt in to packages.
@@ -165,7 +140,7 @@ preinstalled = true
 packages    = []
 pass_env    = []
 catalog_cache = ""
-binary_sha256 = "523b1502d1d556998b0904235cef65eb1d8cf8362b4e2faa7ae7a170c9a44cd4"
+binary_sha256 = "8d060e1d2fbb9bb44cf09ae6ed1f3f6a7cff070b5227e2f90970132b23a92050"
 provider    = "openrouter"
 base_url    = "https://openrouter.ai/api/v1"
 model       = "openrouter/<model>"
@@ -334,9 +309,9 @@ description = "repository test script"
 # type = "pi"
 # preinstalled = true
 # binary = "/opt/esf/agents/pi-runner.mjs"
-# binary_sha256 = "2e19e629f068b27ab46240e4ffe5f7de8fe026217fa1b5445f85f4bd290abefb"
+# binary_sha256 = "2f2b5191139a564050c98f0784e9be63893d47685abc6ac8a4049a942b201993"
 # runtime_binary = "/opt/esf/agents/node"
-# runtime_sha256 = "d931c649850ffa7155b8ceffb400dc916ef325866e509cc52ae36e33e8fbb9a9"
+# runtime_sha256 = "0adde40d1b7dfa57c8bc83cbc319758c3ec6ebba21363bb2fa752ea6b267ad1b"
 # provider = "local"
 # base_url = "http://192.168.0.14:8000/v1"
 # model = "<approved-model-id>"
