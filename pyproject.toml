@@ -7,7 +7,7 @@ dependencies = ["esf-intake", "esf-brief-lab"]
 [tool.uv]
 package = false
 # Certificate trust and lock-file security advisories require these minimums.
-constraint-dependencies = ["certifi>=2026.10.19", "filelock>=4.2.1"]
+constraint-dependencies = ["certifi>=2026.10.19", "filelock>=4.3.0", "diskcache>=5.6.4"]
 
 [tool.uv.sources]
 esf-intake = { path = "tools/intake" }
