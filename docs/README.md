@@ -13,6 +13,7 @@ Start with the [factory overview](FACTORY.md), then use the
 - [Development](development.md)
 - [Cube local routing](cube-local-routing.md)
 - [Local macOS + Colima Cube test drive](local/README.md)
+- [Sandbox isolation and virtualization research](research/README.md)
 - [Optional issue-triage demo](issue-triage-demo.md)
 
 ## Harnesses and execution
