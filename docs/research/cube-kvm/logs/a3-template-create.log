@@ -1,0 +1,16 @@
+{
+    "requestID": "928fede4-474b-43ed-a3e0-0b772693b875",
+    "ret": {
+        "ret_code": 200,
+        "ret_msg": "success"
+    },
+    "job": {
+        "job_id": "91ffeaf0-6dbd-415c-bc0c-9a80b8306e95",
+        "template_id": "tpl-77ce91099b144e7c87506145",
+        "request_id": "928fede4-474b-43ed-a3e0-0b772693b875",
+        "attempt_no": 1,
+        "operation": "CREATE",
+        "status": "PENDING",
+        "phase": "PULLING"
+    }
+}

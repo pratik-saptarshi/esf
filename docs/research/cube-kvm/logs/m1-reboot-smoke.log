@@ -1,0 +1,6 @@
+     workspace=missing
+
+  [ok]   sandbox destroyed            1c99f5d52a354707a3fe91ba26c13257
+  [ok]   cleanup verified             0 sandbox(es), none leaked
+
+CUBESANDBOX INTEGRATION OK

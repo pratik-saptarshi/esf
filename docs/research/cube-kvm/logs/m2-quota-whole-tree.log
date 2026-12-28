@@ -1,0 +1,10 @@
+xfs_quota: skipping special file /data/cubelet/cubetap.sock
+Setting up project 42 (path /data/cubelet)...
+Processed 1 (/etc/projects and cmdline) paths for project 42 with recursion depth infinite (-1).
+Project quota on /data/cubelet (/dev/loop0)
+                               Blocks                     
+Project ID       Used       Soft       Hard    Warn/Grace     
+---------- -------------------------------------------------- 
+#0                  0          0          0     00 [--------]
+#42           4295712          0   47185920     00 [--------]
+

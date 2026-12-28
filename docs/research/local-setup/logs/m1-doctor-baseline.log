@@ -1,0 +1,32 @@
+Configuration:
+  data dir:        .factory
+  cube api:        
+  cube template:   
+  cube api key:    unset
+  temporal:        127.0.0.1:7233 (namespace default)
+  task queue:      factory
+  remote repos:    []
+
+Configuration validation:
+  [FAIL] invalid cubesandbox configuration: api_url is required (set CUBE_API_URL; this deployment's API is not on the SDK default port); template_id is required (set CUBE_TEMPLATE_ID to an existing READY template)
+
+Hardening:
+  egress probe:    true
+  behavior monitor:true (trip at HIGH)
+  gate self-mod:   false
+  require non-root:false
+  alerts:          false
+  open egress ack: false
+  [WARN] no hardening.alert_webhook_url is configured: security alerts are recorded in evidence but never delivered
+  [WARN] harnesses expose credentials inside the sandbox instead of using cube_egress: opencode2 (pass_env)
+  [WARN] hardening.require_non_root is false: a template that runs the agent as uid 0 is accepted
+
+Sandbox provider:
+  [FAIL] invalid cubesandbox configuration: api_url is required (set CUBE_API_URL; this deployment's API is not on the SDK default port); template_id is required (set CUBE_TEMPLATE_ID to an existing READY template)
+
+Temporal:
+
+Harnesses:
+  [ok]   opencode2 (model opencode-go/<model>)
+Error: 2 problem(s) found
+factory: 2 problem(s) found

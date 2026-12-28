@@ -1,0 +1,21 @@
+xfs_quota: skipping special file /mnt/cubelet-new/root/component_versions/cube-kernel-scf/sha256-f4933b688c04/vmlinux
+Setting up project 42 (path /mnt/cubelet-new/root)...
+Processed 1 (/etc/projects and cmdline) paths for project 42 with recursion depth infinite (-1).
+=== new quota report ===
+Project quota on /mnt/cubelet-new (/dev/loop1)
+                               Blocks                     
+Project ID       Used       Soft       Hard    Warn/Grace     
+---------- -------------------------------------------------- 
+#0            4001400          0          0     00 [--------]
+#42            294312          0   47185920     00 [--------]
+
+=== final mount ===
+/dev/loop1 /data/cubelet xfs    rw,noatime,attr2,inode64,logbufs=8,logbsize=32k,prjquota
+=== quota report ===
+Project quota on /data/cubelet (/dev/loop1)
+                               Blocks                     
+Project ID       Used       Soft       Hard    Warn/Grace     
+---------- -------------------------------------------------- 
+#0            4001400          0          0     00 [--------]
+#42            294312          0   47185920     00 [--------]
+

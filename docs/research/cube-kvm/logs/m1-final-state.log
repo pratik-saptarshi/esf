@@ -1,0 +1,26 @@
+post-reboot state
+Sat Dec 12 03:03:23 UTC 2026
+cube-sandbox-control.target=active
+cube-sandbox-cube-api=active
+cube-sandbox-cubelet=active
+cube-sandbox-coredns=active
+cube-sandbox-cube-proxy=active
+cube-sandbox-mysql=active
+cube-sandbox-redis=active
+cube-sandbox-minio=active
+cube-sandbox-dns=active
+--- templates ---
+TEMPLATE_ID                     ALIAS                STATUS    BACKEND    JOB_ID                                  CREATED_AT              IMAGE_INFO
+tpl-04b27f5683fa4e1380a58122    local-python-envd    READY                5e4d48a1-6956-4fb3-a001-b1b8e4ad94fc    2026-12-07T07:30:14Z    docker.io/library/python:3.12@sha256:c18fc3b8efc8763c37d354f0611727bfae13078a942d2ee6c34c9acf5e827817
+--- dns ---
+192.168.5.1     cube.app
+--- api ---
+{"status":"ok","sandboxes":0}
+--- before smoke ---
+SANDBOX_COUNT    0
+  [ok]   sandbox destroyed            2185a0de9deb4ffba6d6ce82e8ec858e
+  [ok]   cleanup verified             0 sandbox(es), none leaked
+
+CUBESANDBOX INTEGRATION OK
+--- after smoke ---
+SANDBOX_COUNT    0

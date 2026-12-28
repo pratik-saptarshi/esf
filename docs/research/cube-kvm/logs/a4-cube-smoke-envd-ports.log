@@ -1,0 +1,35 @@
+Cube endpoint:  http://127.0.0.1:3000
+Template:       tpl-5be1bb08871b4adbbb31a70b
+
+  [ok]   endpoint reachable           health ok, 0 sandbox(es) present
+  [ok]   sandbox created              id=430f1155802b42fba99f551d2d9bad2e in 1.432s
+  [ok]   command execution            exit=0 stdout="factory-cube-ok"
+  [ok]   command execution (2)        Linux tpl-5be1 6.6.119-cube.bm.guest.001 #1 SMP PREEMPT_DYNAMIC Mon Oct 12 03:26:42 UTC 2026 aarch64 GNU/Linux
+  [ok]   stdout/stderr split          exit code and both streams preserved
+
+  -- sandbox image probe (informational) --
+     bash=GNU bash, version 5.2.37(1)-release (aarch64-unknown-linux-gnu)
+     cpucount=2
+     curl=MISSING
+     cwd=/root
+     disk=1006M total, 939M avail
+     dns=140.82.112.3    github.com
+     egress_host_gateway=unreachable
+     egress_proxy=unreachable
+     git=MISSING
+     internet=unreachable
+     ip=169.254.68.6
+     jq=MISSING
+     mem=1.8GiB
+     node=MISSING
+     npm=MISSING
+     os=Debian GNU/Linux 13 (trixie)
+     python3=MISSING
+     uname=uname (GNU coreutils) 9.7
+     user=root
+     workspace=missing
+
+  [ok]   sandbox destroyed            430f1155802b42fba99f551d2d9bad2e
+  [ok]   cleanup verified             0 sandbox(es), none leaked
+
+CUBESANDBOX INTEGRATION OK

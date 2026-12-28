@@ -1,0 +1,19 @@
+ok  	github.com/mitkox/esf/internal/agentharness	0.161s
+ok  	github.com/mitkox/esf/internal/console	1.428s
+ok  	github.com/mitkox/esf/internal/factory	26.795s
+ok  	github.com/mitkox/esf/internal/factoryartifacts	0.764s
+ok  	github.com/mitkox/esf/internal/httpsecurity	0.104s
+ok  	github.com/mitkox/esf/internal/notify	0.291s
+?   	github.com/mitkox/esf/internal/releaseinfo	[no test files]
+ok  	github.com/mitkox/esf/internal/repository	0.970s
+ok  	github.com/mitkox/esf/internal/sandbox	0.338s
+ok  	github.com/mitkox/esf/internal/sandbox/cube	0.333s
+ok  	github.com/mitkox/esf/internal/sandbox/podman	5.169s
+ok  	github.com/mitkox/esf/internal/secretfile	0.193s
+ok  	github.com/mitkox/esf/internal/threatmon	0.137s
+?   	github.com/mitkox/esf/internal/tomlx	[no test files]
+ok  	github.com/mitkox/esf/internal/turnexec	2.198s
+ok  	github.com/mitkox/esf/internal/verification	0.155s
+ok  	github.com/mitkox/esf/cmd/factory	0.504s
+ok  	github.com/mitkox/esf/cmd/turn-executor	5.463s
+?   	github.com/mitkox/esf/cmd/turn-smoke	[no test files]

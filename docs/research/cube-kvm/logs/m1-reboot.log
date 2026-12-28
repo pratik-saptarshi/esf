@@ -1,0 +1,17 @@
+=== uptime ===
+ 20:45:58 up 1 min,  1 user,  load average: 0.87, 0.34, 0.12
+=== xfs ===
+/dev/loop0 /data/cubelet xfs    rw,noatime,attr2,inode64,logbufs=8,logbsize=32k,noquota
+/dev/loop0       51G  2.2G   49G   5% /data/cubelet
+=== units ===
+active
+active
+inactive
+active
+=== api ===
+{"status":"ok","sandboxes":0}
+=== dns ===
+=== templates ===
+TEMPLATE_ID    ALIAS    STATUS    BACKEND    JOB_ID    CREATED_AT    IMAGE_INFO
+=== sandboxes ===
+SANDBOX_COUNT    0

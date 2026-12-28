@@ -1,0 +1,251 @@
+docker compose --project-directory deployments/dev/temporal up -d
+ Image temporalio/admin-tools:1.32.2 Pulling 
+ Image temporalio/ui:2.58.1 Pulling 
+ Image postgres:18.7-alpine Pulling 
+ Image temporalio/server:1.32.2 Pulling 
+ Image temporalio/admin-tools:1.32.2 Pulling 
+ d82cb3b168b8 Pulling fs layer 0B
+ c9f9c1d4ab56 Pulling fs layer 0B
+ dbbc812f842d Pulling fs layer 0B
+ 051276205fb6 Pulling fs layer 0B
+ ea847f6b76a4 Pulling fs layer 0B
+ b1c1b03dab8e Pulling fs layer 0B
+ b541fd921e1a Pulling fs layer 0B
+ 94dd71daed15 Pulling fs layer 0B
+ 29c2c992dfb0 Pulling fs layer 0B
+ b1eeb706281e Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 2b0005a54eb1 Pulling fs layer 0B
+ 2eeef931cfd8 Pulling fs layer 0B
+ 59195b3ecc88 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ 4f4fb700ef54 Pull complete 0B
+ dbbc812f842d Download complete 0B
+ 94dd71daed15 Download complete 0B
+ d82cb3b168b8 Download complete 0B
+ b541fd921e1a Download complete 0B
+ c9f9c1d4ab56 Download complete 0B
+ b1eeb706281e Downloading 1.049MB
+ 2b0005a54eb1 Downloading 3.146MB
+ 2eeef931cfd8 Download complete 0B
+ 29c2c992dfb0 Download complete 0B
+ b1eeb706281e Downloading 5.243MB
+ 2b0005a54eb1 Downloading 8.569MB
+ 59195b3ecc88 Download complete 0B
+ 29c2c992dfb0 Extracting 1B
+ 59195b3ecc88 Extracting 1B
+ b1eeb706281e Downloading 5.243MB
+ 29c2c992dfb0 Extracting 1B
+ 2b0005a54eb1 Downloading 9.437MB
+ 59195b3ecc88 Extracting 1B
+ 051276205fb6 Downloading 2.097MB
+ b1eeb706281e Downloading 9.437MB
+ 29c2c992dfb0 Extracting 1B
+ 2b0005a54eb1 Downloading 14.68MB
+ 59195b3ecc88 Extracting 1B
+ 94dd71daed15 Pulling fs layer 0B
+ 29c2c992dfb0 Pulling fs layer 0B
+ b1eeb706281e Pulling fs layer 0B
+ 44136fa355b3 Already exists 0B
+ 051276205fb6 Downloading 3.146MB
+ b1c1b03dab8e Download complete 0B
+ ea847f6b76a4 Downloading 1.049MB
+ b1eeb706281e Downloading 14.68MB
+ 29c2c992dfb0 Extracting 1B
+ 2b0005a54eb1 Downloading 19.92MB
+ 44136fa355b3 Already exists 0B
+ b1eeb706281e Downloading 14.68MB
+ 44136fa355b3 Already exists 0B
+ 94dd71daed15 Download complete 0B
+ 29c2c992dfb0 Download complete 0B
+ 59195b3ecc88 Pull complete 0B
+ b1c1b03dab8e Extracting 1B
+ 29c2c992dfb0 Extracting 1B
+ 051276205fb6 Downloading 4.194MB
+ ea847f6b76a4 Downloading 2.097MB
+ 44136fa355b3 Already exists 0B
+ b1eeb706281e Downloading 17.83MB
+ 6408ffc18ad9 Download complete 0B
+ 2b0005a54eb1 Downloading 24.99MB
+ 29c2c992dfb0 Pull complete 0B
+ b1c1b03dab8e Pull complete 0B
+ b1eeb706281e Downloading 17.83MB
+ 29c2c992dfb0 Pull complete 0B
+ 58a0cec7cd30 Pulling fs layer 0B
+ 01acffd4f219 Pulling fs layer 0B
+ 1b0b1d055e12 Pulling fs layer 0B
+ a4fe6e50b852 Pulling fs layer 0B
+ fb122fe74ba3 Pulling fs layer 0B
+ 7d278de35e04 Pulling fs layer 0B
+ f8f41da56e42 Pulling fs layer 0B
+ 7020e7572701 Download complete 0B
+ 051276205fb6 Downloading 6.291MB
+ ea847f6b76a4 Downloading 3.146MB
+ b1eeb706281e Downloading 22.02MB
+ 2b0005a54eb1 Downloading 29.36MB
+ b1eeb706281e Downloading 22.02MB
+ 051276205fb6 Download complete 0B
+ ea847f6b76a4 Downloading 4.194MB
+ b1eeb706281e Downloading 26.21MB
+ 2b0005a54eb1 Download complete 0B
+ 6234a097feac Download complete 0B
+ 2b0005a54eb1 Extracting 1B
+ 051276205fb6 Extracting 1B
+ b1eeb706281e Downloading 26.21MB
+ ea847f6b76a4 Downloading 6.291MB
+ b1eeb706281e Downloading 31.46MB
+ dbbc812f842d Pull complete 0B
+ b541fd921e1a Pull complete 0B
+ 2b0005a54eb1 Extracting 1B
+ 051276205fb6 Pull complete 0B
+ 1d0910f408db Download complete 0B
+ a4fe6e50b852 Download complete 0B
+ 7d278de35e04 Download complete 0B
+ b1eeb706281e Downloading 31.46MB
+ f8f41da56e42 Download complete 0B
+ 58a0cec7cd30 Download complete 0B
+ 1b0b1d055e12 Download complete 0B
+ 1b0b1d055e12 Pull complete 0B
+ ea847f6b76a4 Downloading 7.34MB
+ b1eeb706281e Downloading 36.7MB
+ fb122fe74ba3 Downloading 1.049MB
+ 01acffd4f219 Download complete 0B
+ b1eeb706281e Downloading 37.75MB
+ 2b0005a54eb1 Extracting 1B
+ 58a0cec7cd30 Pull complete 0B
+ 01acffd4f219 Pull complete 0B
+ ea847f6b76a4 Downloading 9.437MB
+ b1eeb706281e Downloading 42.99MB
+ 52fc0175a4c4 Download complete 0B
+ 2b0005a54eb1 Extracting 1B
+ fb122fe74ba3 Downloading 3.146MB
+ b1eeb706281e Downloading 42.99MB
+ 52fc0175a4c4 Download complete 0B
+ ea847f6b76a4 Downloading 10.49MB
+ b1eeb706281e Downloading 48.23MB
+ fb122fe74ba3 Downloading 6.291MB
+ 2b0005a54eb1 Pull complete 0B
+ b1eeb706281e Downloading 49.28MB
+ 2eeef931cfd8 Pull complete 0B
+ Image temporalio/server:1.32.2 Pulled 
+ ea847f6b76a4 Downloading 12.58MB
+ b1eeb706281e Downloading 54.53MB
+ fb122fe74ba3 Downloading 9.437MB
+ b1eeb706281e Downloading 55.57MB
+ ea847f6b76a4 Downloading 13.63MB
+ b1eeb706281e Downloading 59.77MB
+ fb122fe74ba3 Downloading 11.53MB
+ b1eeb706281e Downloading 60.82MB
+ ea847f6b76a4 Downloading 15.73MB
+ b1eeb706281e Downloading 66.06MB
+ fb122fe74ba3 Downloading 14.68MB
+ b1eeb706281e Downloading 66.06MB
+ ea847f6b76a4 Download complete 0B
+ b1eeb706281e Downloading 72.35MB
+ ea847f6b76a4 Extracting 1B
+ fb122fe74ba3 Downloading 17.83MB
+ b1eeb706281e Downloading 73.4MB
+ b1eeb706281e Downloading 79.69MB
+ ea847f6b76a4 Extracting 1B
+ fb122fe74ba3 Downloading 20.97MB
+ b1eeb706281e Downloading 79.69MB
+ d82cb3b168b8 Pull complete 0B
+ c9f9c1d4ab56 Pull complete 0B
+ ea847f6b76a4 Pull complete 0B
+ Image temporalio/ui:2.58.1 Pulled 
+ b1eeb706281e Downloading 85.98MB
+ fb122fe74ba3 Downloading 26.21MB
+ b1eeb706281e Downloading 87.03MB
+ b1eeb706281e Download complete 0B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 30.41MB
+ b1eeb706281e Download complete 0B
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 35.65MB
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 41.94MB
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 48.23MB
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 56.62MB
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 63.99MB
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 73.4MB
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 82.84MB
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 92.27MB
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 102.8MB
+ b1eeb706281e Extracting 1B
+ b1eeb706281e Extracting 1B
+ fb122fe74ba3 Downloading 111.4MB
+ b1eeb706281e Extracting 2B
+ 94dd71daed15 Pull complete 0B
+ b1eeb706281e Pull complete 0B
+ Image temporalio/admin-tools:1.32.2 Pulled 
+ fb122fe74ba3 Download complete 0B
+ 94dd71daed15 Pull complete 0B
+ b1eeb706281e Pull complete 0B
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 1B
+ Image temporalio/admin-tools:1.32.2 Pulled 
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 1B
+ fb122fe74ba3 Extracting 2B
+ a4fe6e50b852 Pull complete 0B
+ 7d278de35e04 Pull complete 0B
+ f8f41da56e42 Pull complete 0B
+ fb122fe74ba3 Pull complete 0B
+ Image postgres:18.7-alpine Pulled 
+ Network factory-temporal-network Creating 
+ Volume factory-temporal-postgresql-data-v18 Creating 
+ Volume factory-temporal-postgresql-data-v18 Created 
+ Network factory-temporal-network Created 
+ Container factory-temporal-postgresql Creating 
+ Container factory-temporal-postgresql Created 
+ Container factory-temporal-admin-tools Creating 
+ Container factory-temporal-admin-tools Created 
+ Container factory-temporal Creating 
+ Container factory-temporal Created 
+ Container factory-temporal-ui Creating 
+ Container factory-temporal-create-namespace Creating 
+ Container factory-temporal-create-namespace Created 
+ Container factory-temporal-ui Created 
+ Container factory-temporal-postgresql Starting 
+ Container factory-temporal-postgresql Started 
+ Container factory-temporal-postgresql Waiting 
+ Container factory-temporal-postgresql Healthy 
+ Container factory-temporal-admin-tools Starting 
+ Container factory-temporal-admin-tools Started 
+ Container factory-temporal-admin-tools Waiting 
+ Container factory-temporal-admin-tools Exited 
+ Container factory-temporal Starting 
+ Container factory-temporal Started 
+ Container factory-temporal Waiting 
+ Container factory-temporal Healthy 
+ Container factory-temporal-ui Starting 
+ Container factory-temporal-create-namespace Starting 
+ Container factory-temporal-ui Started 
+ Container factory-temporal-create-namespace Started 
+./deployments/dev/temporal/scripts/wait-ready.sh
+Temporal development stack is ready
+Temporal gRPC: 127.0.0.1:7233
+Temporal UI:   http://127.0.0.1:8233

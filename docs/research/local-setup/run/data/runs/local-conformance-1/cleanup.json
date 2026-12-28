@@ -1,0 +1,9 @@
+{
+  "attempted": true,
+  "duration": 122298168,
+  "finished_at": "2026-12-07T06:56:00.297568703Z",
+  "outcome": "SUCCESS",
+  "remaining_sandboxes": 0,
+  "sandbox_id": "podman-01a4cc86413d1890cadb2a2da3bec07f",
+  "verified": true
+}

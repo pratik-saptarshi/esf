@@ -1,0 +1,19 @@
+NAME:
+   cubemastercli template delete - delete template metadata and node replicas
+
+USAGE:
+   cubemastercli template delete [command options] <template-id> [template-id ...]
+
+OPTIONS:
+   --template-id value  template id to delete
+   
+=== delete tpl-de2df087257945b1b1731e60 ===
+2026/12/11 20:57:52 template deleted: tpl-de2df087257945b1b1731e60
+=== delete tpl-10d3767e55d143a19a5cef35 ===
+2026/12/11 20:57:52 template deleted: tpl-10d3767e55d143a19a5cef35
+=== delete tpl-5be1bb08871b4adbbb31a70b ===
+2026/12/11 20:57:52 template deleted: tpl-5be1bb08871b4adbbb31a70b
+=== remaining ===
+TEMPLATE_ID                     ALIAS                STATUS    BACKEND    JOB_ID                                  CREATED_AT              IMAGE_INFO
+tpl-04b27f5683fa4e1380a58122    local-python-envd    READY                5e4d48a1-6956-4fb3-a001-b1b8e4ad94fc    2026-12-07T07:30:14Z    docker.io/library/python:3.12@sha256:c18fc3b8efc8763c37d354f0611727bfae13078a942d2ee6c34c9acf5e827817
+tpl-77ce91099b144e7c87506145    local-debian         READY                91ffeaf0-6dbd-415c-bc0c-9a80b8306e95    2026-12-07T07:22:46Z    docker.io/library/debian:trixie-slim@sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b

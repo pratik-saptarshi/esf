@@ -1,0 +1,9 @@
+{
+  "allowed": false,
+  "checked": true,
+  "gate_paths": [
+    "build.sh",
+    "test.sh"
+  ],
+  "method": "tree-hash"
+}

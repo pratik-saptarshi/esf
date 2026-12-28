@@ -1,0 +1,23 @@
+{
+  "agent_uid": 0,
+  "agent_user": "root",
+  "canary": {
+    "decided": true,
+    "detail": "http_200",
+    "reachable": true,
+    "url": "https://example.com/"
+  },
+  "duration": 3201245558,
+  "expect_deny": false,
+  "metadata": {
+    "decided": false,
+    "detail": "curl_rc=7",
+    "reachable": false,
+    "url": "http://169.254.169.254/latest/meta-data/"
+  },
+  "notes": [
+    "the metadata probe was undecided (inconclusive): curl_rc=7"
+  ],
+  "probed_at": "2026-12-12T03:35:47.742129227Z",
+  "raw": "ESF_PROBE identity 0 root\nESF_PROBE canary reachable http_200\nESF_PROBE metadata unknown curl_rc=7"
+}

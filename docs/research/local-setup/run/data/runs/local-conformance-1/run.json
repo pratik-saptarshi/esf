@@ -1,0 +1,176 @@
+{
+  "agent_exit_code": 0,
+  "agent_harness": "conformance",
+  "agent_result": "SUCCESS",
+  "artifacts": "runs/local-conformance-1",
+  "baseline_sha": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+  "cleanup_result": {
+    "attempted": true,
+    "duration": 122298168,
+    "finished_at": "2026-12-07T06:56:00.297568703Z",
+    "outcome": "SUCCESS",
+    "remaining_sandboxes": 0,
+    "sandbox_id": "podman-01a4cc86413d1890cadb2a2da3bec07f",
+    "verified": true
+  },
+  "completed_at": "2026-12-07T06:56:00.306892272Z",
+  "conditions": [
+    {
+      "last_transition_time": "2026-12-07T06:55:52.473366677Z",
+      "message": "scope=default",
+      "reason": "PolicyAccepted",
+      "status": "True",
+      "type": "Validated"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:55:55.519175013Z",
+      "message": "sandbox=podman-01a4cc86413d1890cadb2a2da3bec07f template=localhost/esf-template:debian13-node24",
+      "reason": "Created",
+      "status": "True",
+      "type": "SandboxReady"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:55:55.529904474Z",
+      "message": "workspace= digest=",
+      "reason": "Provisioned",
+      "status": "True",
+      "type": "WorkspacePrepared"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:55:57.456108833Z",
+      "message": "sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+      "reason": "CheckedOut",
+      "status": "True",
+      "type": "RepositoryPrepared"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:55:57.470464463Z",
+      "message": "path=/workspace/.factory/inventory.json digest=sha256:9a2ae1f8fa52b07650b2440c8788f69d736c3e89d3f4815b044b222804f25c15",
+      "reason": "Published",
+      "status": "True",
+      "type": "InventoryWritten"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:55:57.761271808Z",
+      "message": "expect_deny=false internet=reachable metadata=unknown uid=0",
+      "reason": "ProbeInconclusive",
+      "status": "Unknown",
+      "type": "EgressVerified"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:55:58.027557153Z",
+      "reason": "NotBlocked",
+      "status": "False",
+      "type": "AgentBlocked"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:55:58.027557153Z",
+      "message": "attempt=1 duration=232.24748ms",
+      "reason": "ExitZero",
+      "status": "True",
+      "type": "AgentCompleted"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:56:00.167523901Z",
+      "message": "drift=false",
+      "reason": "PostVerification",
+      "status": "True",
+      "type": "ArtifactsCollected"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:55:58.984338821Z",
+      "message": "method=tree-hash gates=2",
+      "reason": "Unmodified",
+      "status": "True",
+      "type": "GateIntegrity"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:55:59.000382262Z",
+      "message": "no findings",
+      "reason": "Clean",
+      "status": "True",
+      "type": "BehaviorScanned"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:56:00.167523901Z",
+      "reason": "AllGatesPassed",
+      "status": "True",
+      "type": "Verified"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:56:00.167523901Z",
+      "reason": "WithinBudget",
+      "status": "False",
+      "type": "BudgetExceeded"
+    },
+    {
+      "last_transition_time": "2026-12-07T06:56:00.306892272Z",
+      "message": "remaining=0",
+      "reason": "NoSandboxesRemain",
+      "status": "True",
+      "type": "CleanupVerified"
+    }
+  ],
+  "duration": 7856423202,
+  "factory_result": "SUCCEEDED",
+  "factory_version": "1.0.0",
+  "hardening": {
+    "behavior": {
+      "findings": null,
+      "ruleset_version": "1",
+      "scanned_lines": 16,
+      "tripped": false
+    },
+    "egress_probe": {
+      "agent_uid": 0,
+      "agent_user": "root",
+      "canary": {
+        "decided": true,
+        "detail": "http_200",
+        "reachable": true,
+        "url": "https://example.com/"
+      },
+      "duration": 271579740,
+      "expect_deny": false,
+      "metadata": {
+        "decided": false,
+        "detail": "curl_rc=7",
+        "reachable": false,
+        "url": "http://169.254.169.254/latest/meta-data/"
+      },
+      "notes": [
+        "the metadata probe was undecided (inconclusive): curl_rc=7"
+      ],
+      "probed_at": "2026-12-07T06:55:57.477639507Z",
+      "raw": "ESF_PROBE identity 0 root\nESF_PROBE canary reachable http_200\nESF_PROBE metadata unknown curl_rc=7"
+    },
+    "gate_integrity": {
+      "allowed": false,
+      "checked": true,
+      "gate_paths": [
+        "build.sh",
+        "test.sh"
+      ],
+      "method": "tree-hash"
+    }
+  },
+  "patch": "changes.patch",
+  "post_verification_patch": "verification/post-verification.patch",
+  "repository": "local:$ESF_REPO/testdata/e2e-repo-work",
+  "repository_kind": "local",
+  "requested_revision": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+  "resource_digest": "sha256:b3ff0dff68eba7267db805ff4a1a9f5b53deb714976b2ab1dfde6811329e25c0",
+  "resulting_sha_if_any": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+  "run_id": "local-conformance-1",
+  "sandbox_id": "podman-01a4cc86413d1890cadb2a2da3bec07f",
+  "sandbox_provider": "podman",
+  "sandbox_template": "localhost/esf-template:debian13-node24",
+  "scope": "default",
+  "started_at": "2026-12-07T06:55:52.45046907Z",
+  "task_hash": "85400ceedea8a049a4431cc5cea6b18c1d01dd4656d1501ef3f0afe25d2ea06a",
+  "verification_mutated_tree": false,
+  "verification_profile": "default",
+  "verification_result": "SUCCESS",
+  "workflow_id": "factory-run-local-conformance-1",
+  "workflow_run_id": "01a24f49-9679-7093-ac91-26bb79c02ee7"
+}

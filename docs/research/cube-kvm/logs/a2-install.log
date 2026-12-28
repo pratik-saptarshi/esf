@@ -1,0 +1,126 @@
+[one-click] install mode: install
+[one-click] generated CUBE_SANDBOX_MINIO_ROOT_PASSWORD (24 chars); it will be saved to .one-click.env
+[one-click] generated CUBE_TEMPLATE_CALLBACK_TOKEN (32 chars); it will be saved to .one-click.env
+[one-click] glibc version 2.39 OK (>= 2.31)
+[one-click] auto-detected node IP from eth0: 192.168.5.1
+[one-click] using node IP: 192.168.5.1
+[one-click] filled CUBE_S3_* from local MinIO (http://192.168.5.1:9000 bucket=cube-volumes)
+[one-click] using primary network interface: eth0
+[one-click] CUBE_SANDBOX_NETWORK_CIDR preflight OK: 10.100.0.0/18
+[one-click] checking and installing dependencies...
+[one-click] release manifest contract OK: /tmp/cube-v0.7.3/cube-sandbox-one-click-v0.7.3-arm64/release-manifest.json
+[one-click] extracting package /tmp/cube-v0.7.3/cube-sandbox-one-click-v0.7.3-arm64/assets/package/sandbox-package.tar.gz
+[one-click] cubelet cubecow startup dependencies OK: mkfs.ext4 mount umount losetup
+[one-click] patched cubevs CIDR: 10.100.0.0/18
+[one-click] patched cube-router enable: false
+[one-click] patched cube-egress admin URL: http://127.0.0.1:9091
+[one-click] CubeS3lvol: staged CubeS3lvol-v0.7.3
+[one-click] CubeS3lvol: installed as CubeS3lvol-v0.7.3; the bare name points at it
+[one-click] stopping existing systemd deployment under /usr/local/services/cubetoolbox
+[one-click] inventory /tmp/tmp.ZUKzKkjEuB/sandbox-package/cube-shim -> /data/cubelet/root/component_versions/cube-shim/v0.7.3
+[one-click] inventory /tmp/tmp.ZUKzKkjEuB/sandbox-package/cube-image -> /data/cubelet/root/component_versions/cube-image/guest-image-260820-1
+[one-click] inventory /tmp/tmp.ZUKzKkjEuB/sandbox-package/cube-agent -> /data/cubelet/root/component_versions/cube-agent/v0.7.3
+[one-click] inventory kernel bm -> /data/cubelet/root/component_versions/cube-kernel-scf/sha256-f4933b688c04
+[one-click] CubeMaster redis db_no=0 (CUBE_EXTERNAL_REDIS_DB)
+[one-click] CubeTemplateCenter redis db_no=0 (CUBE_EXTERNAL_REDIS_DB)
+[one-click] selected ordinary guest kernel: /usr/local/services/cubetoolbox/cube-kernel-scf/vmlinux -> vmlinux-bm
+[one-click] seeded CubeMaster/plugin/volume-cos.conf from example (edit COS credentials before use)
+[one-click] seeded Cubelet/plugin/volume-cos.conf from example (edit COS credentials before use)
+[one-click] wrote CubeMaster/plugin/volume-s3.conf endpoint=http://192.168.5.1:9000 bucket=cube-volumes
+[one-click] wrote Cubelet/plugin/volume-s3.conf endpoint=http://192.168.5.1:9000 bucket=cube-volumes
+[s3-deps] host arch: aarch64, package manager: apt
+[s3-deps] install jq
+Hit:1 https://download.docker.com/linux/ubuntu noble InRelease
+Hit:2 http://ports.ubuntu.com/ubuntu-ports noble InRelease
+Hit:3 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease
+Hit:4 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease
+Hit:5 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libjq1 libonig5
+The following NEW packages will be installed:
+  jq libjq1 libonig5
+0 upgraded, 3 newly installed, 0 to remove and 125 not upgraded.
+Need to get 373 kB of archives.
+After this operation, 1236 kB of additional disk space will be used.
+Get:1 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libonig5 arm64 6.9.9-1build1 [172 kB]
+Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libjq1 arm64 1.7.1-3ubuntu0.24.04.3 [136 kB]
+Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 jq arm64 1.7.1-3ubuntu0.24.04.3 [64.7 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 373 kB in 0s (830 kB/s)
+Selecting previously unselected package libonig5:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 18124 files and directories currently installed.)
+Preparing to unpack .../libonig5_6.9.9-1build1_arm64.deb ...
+Unpacking libonig5:arm64 (6.9.9-1build1) ...
+Selecting previously unselected package libjq1:arm64.
+Preparing to unpack .../libjq1_1.7.1-3ubuntu0.24.04.3_arm64.deb ...
+Unpacking libjq1:arm64 (1.7.1-3ubuntu0.24.04.3) ...
+Selecting previously unselected package jq.
+Preparing to unpack .../jq_1.7.1-3ubuntu0.24.04.3_arm64.deb ...
+Unpacking jq (1.7.1-3ubuntu0.24.04.3) ...
+Setting up libonig5:arm64 (6.9.9-1build1) ...
+Setting up libjq1:arm64 (1.7.1-3ubuntu0.24.04.3) ...
+Setting up jq (1.7.1-3ubuntu0.24.04.3) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.7) ...
+[s3-deps] install s3fs
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libfuse2t64 libxml2
+The following NEW packages will be installed:
+  libfuse2t64 libxml2 s3fs
+0 upgraded, 3 newly installed, 0 to remove and 125 not upgraded.
+Need to get 1061 kB of archives.
+After this operation, 3261 kB of additional disk space will be used.
+Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libxml2 arm64 2.9.14+dfsg-1.3ubuntu3.10 [736 kB]
+Get:2 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libfuse2t64 arm64 2.9.9-8.1build1 [89.9 kB]
+Get:3 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 s3fs arm64 1.93-1build3 [235 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 1061 kB in 1s (799 kB/s)
+Selecting previously unselected package libxml2:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 18142 files and directories currently installed.)
+Preparing to unpack .../libxml2_2.9.14+dfsg-1.3ubuntu3.10_arm64.deb ...
+Unpacking libxml2:arm64 (2.9.14+dfsg-1.3ubuntu3.10) ...
+Selecting previously unselected package libfuse2t64:arm64.
+Preparing to unpack .../libfuse2t64_2.9.9-8.1build1_arm64.deb ...
+Unpacking libfuse2t64:arm64 (2.9.9-8.1build1) ...
+Selecting previously unselected package s3fs.
+Preparing to unpack .../s3fs_1.93-1build3_arm64.deb ...
+Unpacking s3fs (1.93-1build3) ...
+Setting up libfuse2t64:arm64 (2.9.9-8.1build1) ...
+Setting up libxml2:arm64 (2.9.14+dfsg-1.3ubuntu3.10) ...
+Setting up s3fs (1.93-1build3) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.7) ...
+[s3-deps] --- verification ---
+[s3-deps] OK  jq        jq-1.7
+[s3-deps] OK  s3fs      Amazon Simple Storage Service File System V1.93 (commit:unknown) with GnuTLS(gcrypt)
+[s3-deps] OK  /dev/fuse present
+[s3-deps] all selected dependencies present
+[one-click] installed VERSION.txt to /usr/local/services/cubetoolbox/VERSION.txt
+[one-click] installed env.example baseline to /usr/local/services/cubetoolbox/env.example
+[one-click] installed release-manifest.json to /usr/local/services/cubetoolbox/release-manifest.json
+[one-click] wrote /etc/cubeegress/l7-marks.conf (http=0xCE010000 https=0xCE020000 mask=0xFFFF0000)
+[one-click-systemd] installed cube-sandbox-coredns.service
+[one-click-systemd] installed cube-sandbox-cube-api.service
+[one-click-systemd] installed cube-sandbox-cube-egress-net.service
+[one-click-systemd] installed cube-sandbox-cube-egress.service
+[one-click-systemd] installed cube-sandbox-cube-lifecycle-manager.service
+[one-click-systemd] installed cube-sandbox-cube-proxy.service
+[one-click-systemd] installed cube-sandbox-cube-templatecenter.service
+[one-click-systemd] installed cube-sandbox-cubelet.service
+[one-click-systemd] installed cube-sandbox-cubemaster.service
+[one-click-systemd] installed cube-sandbox-cubeops.service
+[one-click-systemd] installed cube-sandbox-dns.service
+[one-click-systemd] installed cube-sandbox-minio.service
+[one-click-systemd] installed cube-sandbox-mysql.service
+[one-click-systemd] installed cube-sandbox-redis.service
+[one-click-systemd] installed cube-sandbox-s3lvol.service
+[one-click-systemd] installed cube-sandbox-webui.service
+[one-click-systemd] installed cube-sandbox-compute.target
+[one-click-systemd] installed cube-sandbox-control.target
+[one-click-systemd] systemd unit skeleton installed to /etc/systemd/system
+Created symlink /etc/systemd/system/multi-user.target.wants/cube-sandbox-control.target → /etc/systemd/system/cube-sandbox-control.target.

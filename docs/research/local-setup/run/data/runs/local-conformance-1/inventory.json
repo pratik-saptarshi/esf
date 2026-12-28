@@ -1,0 +1,27 @@
+{
+  "contract_version": "factory/v1",
+  "run_id": "local-conformance-1",
+  "scope": "default",
+  "factory_version": "1.0.0",
+  "task_file": "/workspace/.factory/task.txt",
+  "repository": {
+    "url": "",
+    "revision": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+    "baseline_sha": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+    "directory": "/workspace/repository"
+  },
+  "workspace": {},
+  "egress": {},
+  "model": {},
+  "limits": {
+    "agent_timeout": "30m0s",
+    "verification_timeout": "15m0s",
+    "total_timeout": "1h30m0s"
+  },
+  "sandbox": {
+    "id": "podman-01a4cc86413d1890cadb2a2da3bec07f",
+    "template": "localhost/esf-template:debian13-node24",
+    "provider": "podman"
+  },
+  "written_at": "2026-12-07T06:55:57.463459046Z"
+}
