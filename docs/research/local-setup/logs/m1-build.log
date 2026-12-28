@@ -1,0 +1,5 @@
+go build -ldflags="-X github.com/mitkox/esf/internal/factory.Version=1.0.0 -X main.buildCommit=85a6f676513a238bd03ba064bc93cb3189c1dcbb" -o bin/factory ./cmd/factory
+go build -o bin/cube-smoke ./tools/cube-smoke
+go build -o bin/cube-netprobe ./tools/cube-netprobe
+go build -o bin/cube-agent-spike ./tools/cube-agent-spike
+built: bin/factory bin/cube-smoke bin/cube-netprobe bin/cube-agent-spike

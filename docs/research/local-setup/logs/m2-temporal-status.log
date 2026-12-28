@@ -1,0 +1,6 @@
+NAME                          IMAGE                      COMMAND                  SERVICE       CREATED          STATUS                    PORTS
+factory-temporal              temporalio/server:1.32.2   "/etc/temporal/entry…"   temporal      16 seconds ago   Up 9 seconds (healthy)    127.0.0.1:7233->7233/tcp
+factory-temporal-postgresql   postgres:18.7-alpine       "docker-entrypoint.s…"   postgresql    16 seconds ago   Up 15 seconds (healthy)   127.0.0.1:5433->5432/tcp
+factory-temporal-ui           temporalio/ui:2.58.1       "./start-ui-server.sh"   temporal-ui   16 seconds ago   Up 3 seconds              127.0.0.1:8233->8080/tcp
+
+(namespace listing unavailable)

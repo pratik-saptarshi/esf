@@ -1,0 +1,13 @@
+{
+  "attempt": 1,
+  "result": {
+    "command_line": "./.factory-agent.sh \u003c /workspace/.factory/agent-prompt.txt",
+    "completed_at": "2026-12-07T00:55:58.002324351-06:00",
+    "duration": 232247480,
+    "executable": "./.factory-agent.sh",
+    "exit_code": 0,
+    "harness": "conformance",
+    "started_at": "2026-12-07T00:55:57.770076913-06:00",
+    "timed_out": false
+  }
+}

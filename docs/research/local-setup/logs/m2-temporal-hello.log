@@ -1,0 +1,4 @@
+=== RUN   TestTemporalHelloWorkflow
+--- PASS: TestTemporalHelloWorkflow (0.16s)
+PASS
+ok  	github.com/mitkox/esf/internal/factory	0.550s

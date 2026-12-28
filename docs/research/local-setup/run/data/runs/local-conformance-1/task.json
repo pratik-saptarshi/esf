@@ -1,0 +1,45 @@
+{
+  "agent_harness": "conformance",
+  "agent_model": "",
+  "egress_policy": "",
+  "model": "",
+  "recorded_at": "2026-12-07T06:55:52.467083727Z",
+  "repository": "local:$ESF_REPO/testdata/e2e-repo-work",
+  "repository_kind": "local",
+  "requested_revision": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+  "resources": {
+    "budget": "default",
+    "budget_config": {
+      "MaxCostUSD": 0,
+      "MaxTokens": 0,
+      "MaxWallClock": "0s"
+    },
+    "budget_digest": "sha256:850bd2024b89808351c0630386298fbbdf53a55194f23efbc4baf9f63bf472bb",
+    "egress": {},
+    "hardening": {
+      "alert_on_blocked": true,
+      "allow_gate_self_modification": false,
+      "behavior_monitor_enabled": true,
+      "gate_paths": [
+        "build.sh",
+        "test.sh"
+      ]
+    },
+    "review": false,
+    "scope": "default",
+    "workspace_config": {
+      "BasePackages": null,
+      "RepositoryCache": false,
+      "SetupScript": "",
+      "SnapshotID": "",
+      "Template": "localhost/esf-template:debian13-node24"
+    }
+  },
+  "run_id": "local-conformance-1",
+  "sandbox_template": "localhost/esf-template:debian13-node24",
+  "scope": "default",
+  "task": "Change the greeting from \"hello\" to \"hello factory\". Update the tests appropriately so they pass.",
+  "task_hash": "85400ceedea8a049a4431cc5cea6b18c1d01dd4656d1501ef3f0afe25d2ea06a",
+  "verification_profile": "default",
+  "workspace": ""
+}

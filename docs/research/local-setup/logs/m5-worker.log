@@ -1,0 +1,17 @@
+time=2026-12-07T00:55:42.105-06:00 level=INFO msg="sandbox provider selected" mode=podman provider=podman
+time=2026-12-07T00:55:42.269-06:00 level=INFO msg="factory worker starting" temporal.address=127.0.0.1:7233 temporal.namespace=default task_queue=factory sandbox.provider=podman sandbox.template=localhost/esf-template:debian13-node24 harnesses="[conformance opencode2]" artifacts=$LOCAL_WORK/run/data
+time=2026-12-07T00:55:42.273-06:00 level=INFO msg="Started Worker" Namespace=default TaskQueue=factory WorkerID=factory-worker@colima:614799
+time=2026-12-07T00:55:55.513-06:00 level=INFO msg="podman sandbox created" sandbox_id=podman-01a4cc86413d1890cadb2a2da3bec07f image=localhost/esf-template:debian13-node24
+time=2026-12-07T00:55:55.514-06:00 level=INFO msg="sandbox created" run.id=local-conformance-1 sandbox.id=podman-01a4cc86413d1890cadb2a2da3bec07f sandbox.template=localhost/esf-template:debian13-node24
+time=2026-12-07T00:55:55.526-06:00 level=INFO msg="harness provisioned" run.id=local-conformance-1 harness=conformance harness.version="" duration=2.625µs
+time=2026-12-07T00:55:57.451-06:00 level=INFO msg="repository prepared" run.id=local-conformance-1 repository.sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47
+time=2026-12-07T00:55:57.466-06:00 level=INFO msg="sandbox inventory written" run.id=local-conformance-1 inventory.path=/workspace/.factory/inventory.json inventory.digest=sha256:9a2ae1f8fa52b07650b2440c8788f69d736c3e89d3f4815b044b222804f25c15
+time=2026-12-07T00:55:57.756-06:00 level=INFO msg="sandbox egress probed" run.id=local-conformance-1 harness=conformance expect_deny=false canary_reachable=true metadata_reachable=false agent_uid=0 violations=0
+time=2026-12-07T00:55:58.022-06:00 level=INFO msg="agent finished" run.id=local-conformance-1 harness=conformance exit_code=0 timed_out=false blocked=false behavior_findings=0 behavior_tripped=false attempt=1 duration=232.24748ms
+time=2026-12-07T00:55:58.776-06:00 level=INFO msg="artifacts collected" run.id=local-conformance-1 phase="" patch_bytes=283 resulting_sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47
+time=2026-12-07T00:55:59.401-06:00 level=INFO msg="verification finished" run.id=local-conformance-1 profile=default passed=true duration=391.238878ms
+time=2026-12-07T00:56:00.162-06:00 level=INFO msg="artifacts collected" run.id=local-conformance-1 phase=post-verification patch_bytes=283 resulting_sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47
+time=2026-12-07T00:56:00.302-06:00 level=INFO msg="sandbox destroyed and verified" run.id=local-conformance-1 sandbox.id=podman-01a4cc86413d1890cadb2a2da3bec07f remaining=0
+time=2026-12-07T00:56:00.318-06:00 level=INFO msg="run finalized" run.id=local-conformance-1 factory.result=SUCCEEDED agent.result=SUCCESS verification.result=SUCCESS cleanup.result=SUCCESS
+time=2026-12-07T00:56:00.339-06:00 level=INFO msg="change recorded" change.id=local-conformance-1 run.id=local-conformance-1 attempts=1 change.status=IN_REVIEW
+time=2026-12-07T00:58:28.850-06:00 level=INFO msg="Stopped Worker" Namespace=default TaskQueue=factory WorkerID=factory-worker@colima:614799

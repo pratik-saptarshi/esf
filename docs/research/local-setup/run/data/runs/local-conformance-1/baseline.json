@@ -1,0 +1,9 @@
+{
+  "branch": "HEAD",
+  "kind": "local",
+  "prepared_at": "2026-12-07T06:55:57.445036785Z",
+  "requested_revision": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+  "sha": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+  "source": "local:$ESF_REPO/testdata/e2e-repo-work",
+  "status_porcelain": ""
+}

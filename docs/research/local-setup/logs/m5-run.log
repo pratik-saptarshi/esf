@@ -1,0 +1,39 @@
+time=2026-12-07T00:55:52.431-06:00 level=INFO msg="sandbox provider selected" mode=podman provider=podman
+Run ID:      local-conformance-1
+Workflow ID: factory-run-local-conformance-1
+Repository:  local:$ESF_REPO/testdata/e2e-repo-work @ 9ef57c4e42c37a899aebf242f1d4ab645c038a47
+Agent:       conformance
+Verification:default
+Template:    localhost/esf-template:debian13-node24
+
+Waiting for the run to complete...
+
+FACTORY RESULT: SUCCEEDED
+AGENT RESULT:   SUCCESS
+SCOPE:          default
+EGRESS:         measured (policy=- expect_deny=false internet=REACHABLE metadata=UNKNOWN uid=0)
+BEHAVIOR:       clean (16 lines scanned, ruleset 1)
+GATE INTEGRITY: unchanged (tree-hash, 2 gate program(s) checked)
+VERIFICATION:   PASSED
+CLEANUP:        PASSED
+
+Conditions:
+  Validated              True    PolicyAccepted — scope=default
+  SandboxReady           True    Created — sandbox=podman-01a4cc86413d1890cadb2a2da3bec07f template=localhost/esf-template:debian13-node24
+  WorkspacePrepared      True    Provisioned — workspace= digest=
+  RepositoryPrepared     True    CheckedOut — sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47
+  InventoryWritten       True    Published — path=/workspace/.factory/inventory.json digest=sha256:9a2ae1f8fa52b07650b2440c8788f69d736c3e89d3f4815b044b222804f25c15
+  EgressVerified         Unknown ProbeInconclusive — expect_deny=false internet=reachable metadata=unknown uid=0
+  AgentBlocked           False   NotBlocked
+  AgentCompleted         True    ExitZero — attempt=1 duration=232.24748ms
+  ArtifactsCollected     True    PostVerification — drift=false
+  GateIntegrity          True    Unmodified — method=tree-hash gates=2
+  BehaviorScanned        True    Clean — no findings
+  Verified               True    AllGatesPassed
+  BudgetExceeded         False   WithinBudget
+  CleanupVerified        True    NoSandboxesRemain — remaining=0
+
+Patch:
+$LOCAL_WORK/run/data/runs/local-conformance-1/changes.patch
+Artifacts:
+$LOCAL_WORK/run/data/runs/local-conformance-1

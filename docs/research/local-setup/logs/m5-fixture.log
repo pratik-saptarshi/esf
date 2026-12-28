@@ -1,0 +1,2 @@
+fixture_path=$ESF_REPO/testdata/e2e-repo-work
+fixture_sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47

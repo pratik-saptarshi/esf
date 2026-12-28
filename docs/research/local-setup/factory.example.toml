@@ -1,0 +1,54 @@
+# Local ESF config: podman provider inside the Colima VM.
+# Generated for the local setup; not a production config.
+
+schema_version = 1
+
+[sandbox]
+provider = "podman"
+base_packages = []
+
+[podman]
+image = "localhost/esf-template:debian13-node24"
+network = "host"
+cgroup_manager = "cgroupfs"
+storage_root = "/home/user.guest/.esf-podman/storage"
+run_root = "/home/user.guest/.esf-podman/runroot"
+state_dir = "/home/user.guest/.esf-podman/state"
+
+[temporal]
+host_port = "127.0.0.1:7233"
+namespace = "default"
+task_queue = "factory"
+
+[storage]
+data_dir = "$LOCAL_WORK/run/data"
+
+[harnesses.conformance]
+type = "generic"
+executable = "./.factory-agent.sh"
+prompt_mode = "stdin_file"
+timeout = "5m"
+
+[verification.default]
+name = "default"
+
+[[verification.default.steps]]
+id = "build"
+argv = ["./build.sh"]
+mandatory = true
+timeout = "10m"
+description = "repository build script"
+
+[[verification.default.steps]]
+id = "unit-tests"
+argv = ["./test.sh"]
+mandatory = true
+timeout = "10m"
+description = "repository test script"
+
+[hardening]
+acknowledge_open_egress = true
+
+[repositories]
+allowed = []
+local_paths = ["$ESF_REPO/testdata/e2e-repo-work"]
