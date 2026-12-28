@@ -1,0 +1,39 @@
+time=2026-12-11T21:35:35.218-06:00 level=INFO msg="sandbox provider selected" mode=cubesandbox provider=cubesandbox
+Run ID:      final-conformance-1
+Workflow ID: factory-run-final-conformance-1
+Repository:  local:$ESF_REPO/testdata/e2e-repo-work @ 9ef57c4e42c37a899aebf242f1d4ab645c038a47
+Agent:       conformance
+Verification:default
+Template:    tpl-04b27f5683fa4e1380a58122
+
+Waiting for the run to complete...
+
+FACTORY RESULT: SUCCEEDED
+AGENT RESULT:   SUCCESS
+SCOPE:          default
+EGRESS:         measured (policy=- expect_deny=false internet=REACHABLE metadata=UNKNOWN uid=0)
+BEHAVIOR:       clean (16 lines scanned, ruleset 1)
+GATE INTEGRITY: unchanged (tree-hash, 2 gate program(s) checked)
+VERIFICATION:   PASSED
+CLEANUP:        PASSED
+
+Conditions:
+  Validated              True    PolicyAccepted — scope=default
+  SandboxReady           True    Created — sandbox=316ef4d593ee4403ac6c5ff2f48f77df template=tpl-04b27f5683fa4e1380a58122
+  WorkspacePrepared      True    Provisioned — workspace= digest=
+  RepositoryPrepared     True    CheckedOut — sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47
+  InventoryWritten       True    Published — path=/workspace/.factory/inventory.json digest=sha256:46d17a7e1b7daa3918fbe54edbb0fb0f897a548bd29c0ef555edede7de615359
+  EgressVerified         Unknown ProbeInconclusive — expect_deny=false internet=reachable metadata=unknown uid=0
+  AgentBlocked           False   NotBlocked
+  AgentCompleted         True    ExitZero — attempt=1 duration=1.481490769s
+  ArtifactsCollected     True    PostVerification — drift=false
+  GateIntegrity          True    Unmodified — method=tree-hash gates=2
+  BehaviorScanned        True    Clean — no findings
+  Verified               True    AllGatesPassed
+  BudgetExceeded         False   WithinBudget
+  CleanupVerified        True    NoSandboxesRemain — remaining=0
+
+Patch:
+$CUBE_WORK/run/data/runs/final-conformance-1/changes.patch
+Artifacts:
+$CUBE_WORK/run/data/runs/final-conformance-1

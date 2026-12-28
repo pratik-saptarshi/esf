@@ -1,0 +1,42 @@
+=== install xfsprogs ===
+debconf: delaying package configuration, since apt-utils is not installed
+Selecting previously unselected package libicu74:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 18007 files and directories currently installed.)
+Preparing to unpack .../libicu74_74.2-1ubuntu3.2_arm64.deb ...
+Unpacking libicu74:arm64 (74.2-1ubuntu3.2) ...
+Selecting previously unselected package libinih1:arm64.
+Preparing to unpack .../libinih1_55-1ubuntu2_arm64.deb ...
+Unpacking libinih1:arm64 (55-1ubuntu2) ...
+Selecting previously unselected package liburcu8t64:arm64.
+Preparing to unpack .../liburcu8t64_0.14.0-3.1build1_arm64.deb ...
+Unpacking liburcu8t64:arm64 (0.14.0-3.1build1) ...
+Selecting previously unselected package xfsprogs.
+Preparing to unpack .../xfsprogs_6.6.0-1ubuntu2.1_arm64.deb ...
+Unpacking xfsprogs (6.6.0-1ubuntu2.1) ...
+Setting up liburcu8t64:arm64 (0.14.0-3.1build1) ...
+Setting up libinih1:arm64 (55-1ubuntu2) ...
+Setting up libicu74:arm64 (74.2-1ubuntu3.2) ...
+Setting up xfsprogs (6.6.0-1ubuntu2.1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.7) ...
+=== create xfs image ===
+meta-data=/mnt/lima-colima/cubelet-xfs.img isize=512    agcount=4, agsize=3342336 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=1
+         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=0
+data     =                       bsize=4096   blocks=13369344, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
+log      =internal log           bsize=4096   blocks=16384, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+=== verify ===
+meta-data=/dev/loop0             isize=512    agcount=4, agsize=3342336 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=1
+         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=0
+data     =                       bsize=4096   blocks=13369344, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
+log      =internal log           bsize=4096   blocks=16384, version=2
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop0       51G  1.1G   50G   2% /data/cubelet

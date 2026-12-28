@@ -1,0 +1,57 @@
+# Local ESF config: CubeSandbox provider inside the Colima VM.
+# Minimal Python/envd template, not ESF's qualified amd64 template.
+
+schema_version = 1
+
+[sandbox]
+provider = "cubesandbox"
+base_packages = []
+
+[cube]
+api_key = "<your CUBE_API_KEY>"
+version = "0.7.3"
+api_url = "http://127.0.0.1:3000"
+template_id = "tpl-04b27f5683fa4e1380a58122"
+proxy_node_ip = "192.168.5.1"
+proxy_port_http = 443
+proxy_scheme = "https"
+idle_timeout = "60m"
+request_timeout = "60s"
+
+[temporal]
+host_port = "127.0.0.1:7233"
+namespace = "default"
+task_queue = "factory"
+
+[storage]
+data_dir = "$CUBE_WORK/run/data"
+
+[harnesses.conformance]
+type = "generic"
+executable = "./.factory-agent.sh"
+prompt_mode = "stdin_file"
+timeout = "5m"
+
+[verification.default]
+name = "default"
+
+[[verification.default.steps]]
+id = "build"
+argv = ["./build.sh"]
+mandatory = true
+timeout = "10m"
+description = "repository build script"
+
+[[verification.default.steps]]
+id = "unit-tests"
+argv = ["./test.sh"]
+mandatory = true
+timeout = "10m"
+description = "repository test script"
+
+[hardening]
+acknowledge_open_egress = true
+
+[repositories]
+allowed = []
+local_paths = ["$ESF_REPO/testdata/e2e-repo-work"]

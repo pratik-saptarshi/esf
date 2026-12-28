@@ -1,0 +1,24 @@
+M2.1 DNS unit state
+Sat Dec 12 03:04:07 UTC 2026
+active
+● cube-sandbox-dns.service - Cube Sandbox host DNS routing
+     Loaded: loaded (/etc/systemd/system/cube-sandbox-dns.service; disabled; preset: enabled)
+    Drop-In: /etc/systemd/system/cube-sandbox-dns.service.d
+             └─override.conf
+     Active: active (exited) since Fri 2026-12-11 21:01:48 CST; 2min 18s ago
+    Process: 31712 ExecStart=/usr/local/bin/cube-dns-route.sh (code=exited, status=0/SUCCESS)
+   Main PID: 31712 (code=exited, status=0/SUCCESS)
+        CPU: 13ms
+
+Dec 11 21:01:40 colima systemd[1]: Starting cube-sandbox-dns.service - Cube Sandbox host DNS routing...
+--- override ---
+[Service]
+ExecStart=
+ExecStart=/usr/local/bin/cube-dns-route.sh
+RemainAfterExit=yes
+--- route ---
+server=/cube.app/127.0.0.54#53
+--- resolve cube ---
+192.168.5.1     cube.app
+--- resolve public ---
+140.82.113.4    github.com

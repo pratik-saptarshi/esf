@@ -1,0 +1,31 @@
+=== uname ===
+Linux colima 6.8.0-117-generic #117-Ubuntu SMP PREEMPT_DYNAMIC Thu May  7 17:26:37 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== kvm ===
+crw-rw---- 1 root kvm 10, 232 Nov 11 18:39 /dev/kvm
+[    0.011212] DMI: Apple Inc. Apple Virtualization Generic Platform, BIOS 2167.0.0.0.0 10/03/2026
+[    0.048224] kvm [1]: IPA Size Limit: 40 bits
+[    0.048740] kvm [1]: GICv3: no GICV resource entry
+[    0.048746] kvm [1]: disabling GICv2 emulation
+[    0.048784] kvm [1]: GIC system register CPU interface enabled
+[    0.048798] kvm [1]: vgic interrupt IRQ9
+=== cpu/mem/disk ===
+8
+               total        used        free      shared  buff/cache   available
+Mem:              31           0          20           0          10          30
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        19G  1.9G   17G  10% /
+/dev/vdb1        98G   16G   77G  18% /mnt/lima-colima
+=== cube binaries ===
+cubemastercli: missing
+cubecli: missing
+cubelet: missing
+cubeshim: missing
+cubeproxy: missing
+=== cube services ===
+no cube units
+=== ports ===
+3000/3001 free
+=== docker ===
+factory-temporal-ui temporalio/ui:2.58.1 Up 25 minutes
+factory-temporal temporalio/server:1.32.2 Up 25 minutes (healthy)
+factory-temporal-postgresql postgres:18.7-alpine Up 25 minutes (healthy)

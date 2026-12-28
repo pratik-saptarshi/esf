@@ -1,0 +1,20 @@
+Host marker service listening on 0.0.0.0:18080 (sandbox target http://192.168.5.1:18080)
+
+Template tpl-04b27f5683fa4e1380a58122: status=READY instanceType=cubebox networkType="tap" allowInternetAccess=unset
+
+=== scenario: default policy (no allowlist) ===
+  sandbox=8058c0612dce4c74817e0bdc16895efe
+  host service reachable = false (expected false)
+  public internet reachable = true
+
+=== scenario: explicit allow_out=[host] ===
+  sandbox=f642eae79813467da0e53d426146224a
+  host service reachable = true (expected true)
+  public internet reachable = true
+
+=== scenario: deny internet + allow_out=[host] ===
+  sandbox=81d12f22cc924a759a9208777b6397e7
+  host service reachable = true (expected true)
+  public internet reachable = false
+
+NETPROBE OK

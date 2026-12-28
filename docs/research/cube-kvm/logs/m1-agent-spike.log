@@ -1,0 +1,32 @@
+sandbox: f5c9507e0de7421f9138b97fd97c2ac0
+
+== apt-get update + install git/ca-certificates
+        git version 2.47.3
+   ok in 2m2.075s
+
+== prepare /workspace/repository (git init)
+   ok in 536ms
+
+== push opencode2 binary ($CUBE_WORK/bin/opencode-linux-arm64) via envd files API
+        size=267832312 bytes, 255.4 MiB
+        transfer=14.942s (17.1 MiB/s)
+        version output: exit=0 stdout="opencode v2.5.1" stderr=""
+   ok in 58.241s
+
+== model endpoint reachability from sandbox
+        host llama-server (192.0.2.10:8000)        http=000
+        host llama-server (127.0.0.1:8000)         http=000
+        tailscale host (100.126.136.61:8000)       http=000
+        public (api.github.com)                    http=200
+        public (registry.npmjs.org)                http=200
+   ok in 19.788s
+
+== resources
+        2
+                       total        used        free      shared  buff/cache   available
+        Mem:            1870         153        1483           0         300        1717
+        overlay2        1.9G  285M  1.5G  17% /
+   ok in 354ms
+
+
+AGENT SPIKE OK

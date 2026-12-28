@@ -1,0 +1,15 @@
+Cube endpoint:  http://127.0.0.1:3000
+Template:       tpl-10d3767e55d143a19a5cef35
+
+  [ok]   endpoint reachable           health ok, 1 sandbox(es) present
+  [ok]   sandbox created              id=cec2af73b602466692d74a0e652f979f in 611ms
+  [FAIL] command execution            <html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>openresty</center>
+</body>
+</html> (HTTP 502)
+
+CUBESANDBOX INTEGRATION FAILED: command execution failed
+time="2026-12-07T01:28:43-06:00" level=fatal msg="exit status 1"

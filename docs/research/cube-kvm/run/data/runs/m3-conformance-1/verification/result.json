@@ -1,0 +1,41 @@
+{
+  "completed_at": "2026-12-12T03:11:20.350408757Z",
+  "duration": 987422405,
+  "passed": true,
+  "profile": "default",
+  "started_at": "2026-12-12T03:11:19.362986352Z",
+  "steps": [
+    {
+      "argv": [
+        "./build.sh"
+      ],
+      "completed_at": "2026-12-12T03:11:19.889222163Z",
+      "description": "repository build script",
+      "duration": 526234561,
+      "exit_code": 0,
+      "id": "build",
+      "mandatory": true,
+      "passed": true,
+      "started_at": "2026-12-12T03:11:19.362987602Z",
+      "stderr_artifact": "verification/build.stderr",
+      "stdout_artifact": "verification/build.stdout",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "./test.sh"
+      ],
+      "completed_at": "2026-12-12T03:11:20.341194525Z",
+      "description": "repository test script",
+      "duration": 442438625,
+      "exit_code": 0,
+      "id": "unit-tests",
+      "mandatory": true,
+      "passed": true,
+      "started_at": "2026-12-12T03:11:19.8987559Z",
+      "stderr_artifact": "verification/unit-tests.stderr",
+      "stdout_artifact": "verification/unit-tests.stdout",
+      "timed_out": false
+    }
+  ]
+}

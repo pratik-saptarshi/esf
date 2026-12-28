@@ -1,0 +1,17 @@
+time=2026-12-07T01:34:44.694-06:00 level=INFO msg="sandbox provider selected" mode=cubesandbox provider=cubesandbox
+time=2026-12-07T01:34:44.819-06:00 level=INFO msg="factory worker starting" temporal.address=127.0.0.1:7233 temporal.namespace=default task_queue=factory sandbox.provider=cubesandbox sandbox.template=tpl-04b27f5683fa4e1380a58122 harnesses="[conformance opencode2]" artifacts=$CUBE_WORK/run/data
+time=2026-12-07T01:34:44.822-06:00 level=INFO msg="Started Worker" Namespace=default TaskQueue=factory WorkerID=factory-worker@colima:671513
+time=2026-12-07T01:34:57.224-06:00 level=INFO msg="cube sandbox created" sandbox.id=31cc0f08b75d46ae9474520f83061187 sandbox.template=tpl-04b27f5683fa4e1380a58122 duration=1.467513262s
+time=2026-12-07T01:34:57.225-06:00 level=INFO msg="sandbox created" run.id=cube-conformance-1 sandbox.id=31cc0f08b75d46ae9474520f83061187 sandbox.template=tpl-04b27f5683fa4e1380a58122
+time=2026-12-07T01:34:57.242-06:00 level=INFO msg="harness provisioned" run.id=cube-conformance-1 harness=conformance harness.version="" duration=6.292µs
+time=2026-12-07T01:35:03.277-06:00 level=INFO msg="repository prepared" run.id=cube-conformance-1 repository.sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47
+time=2026-12-07T01:35:03.531-06:00 level=INFO msg="sandbox inventory written" run.id=cube-conformance-1 inventory.path=/workspace/.factory/inventory.json inventory.digest=sha256:068872424c9d25572cb1e663794f899222e6ce5ea525bd38b663ff52006f627a
+time=2026-12-07T01:35:05.747-06:00 level=INFO msg="sandbox egress probed" run.id=cube-conformance-1 harness=conformance expect_deny=false canary_reachable=true metadata_reachable=false agent_uid=0 violations=0
+time=2026-12-07T01:35:07.443-06:00 level=INFO msg="agent finished" run.id=cube-conformance-1 harness=conformance exit_code=0 timed_out=false blocked=false behavior_findings=0 behavior_tripped=false attempt=1 duration=1.434420274s
+time=2026-12-07T01:35:08.368-06:00 level=INFO msg="artifacts collected" run.id=cube-conformance-1 phase="" patch_bytes=283 resulting_sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47
+time=2026-12-07T01:35:09.505-06:00 level=INFO msg="verification finished" run.id=cube-conformance-1 profile=default passed=true duration=859.856468ms
+time=2026-12-07T01:35:10.544-06:00 level=INFO msg="artifacts collected" run.id=cube-conformance-1 phase=post-verification patch_bytes=283 resulting_sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47
+time=2026-12-07T01:35:11.315-06:00 level=INFO msg="sandbox destroyed and verified" run.id=cube-conformance-1 sandbox.id=31cc0f08b75d46ae9474520f83061187 remaining=0
+time=2026-12-07T01:35:11.331-06:00 level=INFO msg="run finalized" run.id=cube-conformance-1 factory.result=SUCCEEDED agent.result=SUCCESS verification.result=SUCCESS cleanup.result=SUCCESS
+time=2026-12-07T01:35:11.354-06:00 level=INFO msg="change recorded" change.id=cube-conformance-1 run.id=cube-conformance-1 attempts=1 change.status=IN_REVIEW
+time=2026-12-07T01:36:03.920-06:00 level=INFO msg="Stopped Worker" Namespace=default TaskQueue=factory WorkerID=factory-worker@colima:671513

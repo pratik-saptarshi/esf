@@ -1,0 +1,5 @@
+sandbox=6a3d442aa06149d9a202c9df6d9c8fe1
+uname=aarch64
+2026/12/07 01:45:19 doDestroySandbox RequestId:76df93a7-775a-4f25-a5ef-89a846028f57,sandBoxId:6a3d442aa06149d9a202c9df6d9c8fe1, code:200, message:Success,cost:554
+2026/12/07 01:45:19 destroyed: 6a3d442aa06149d9a202c9df6d9c8fe1
+remaining=SANDBOX_COUNT    0

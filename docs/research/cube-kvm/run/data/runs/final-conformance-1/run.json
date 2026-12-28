@@ -1,0 +1,177 @@
+{
+  "agent_exit_code": 0,
+  "agent_harness": "conformance",
+  "agent_result": "SUCCESS",
+  "artifacts": "runs/final-conformance-1",
+  "baseline_sha": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+  "cleanup_result": {
+    "attempted": true,
+    "duration": 1209355538,
+    "finished_at": "2026-12-12T03:35:56.546175089Z",
+    "outcome": "SUCCESS",
+    "remaining_sandboxes": 0,
+    "sandbox_id": "316ef4d593ee4403ac6c5ff2f48f77df",
+    "verified": true
+  },
+  "completed_at": "2026-12-12T03:35:56.554824267Z",
+  "conditions": [
+    {
+      "last_transition_time": "2026-12-12T03:35:35.259099143Z",
+      "message": "scope=default",
+      "reason": "PolicyAccepted",
+      "status": "True",
+      "type": "Validated"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:36.849635214Z",
+      "message": "sandbox=316ef4d593ee4403ac6c5ff2f48f77df template=tpl-04b27f5683fa4e1380a58122",
+      "reason": "Created",
+      "status": "True",
+      "type": "SandboxReady"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:36.866262762Z",
+      "message": "workspace= digest=",
+      "reason": "Provisioned",
+      "status": "True",
+      "type": "WorkspacePrepared"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:47.353468071Z",
+      "message": "sha=9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+      "reason": "CheckedOut",
+      "status": "True",
+      "type": "RepositoryPrepared"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:47.73332527Z",
+      "message": "path=/workspace/.factory/inventory.json digest=sha256:46d17a7e1b7daa3918fbe54edbb0fb0f897a548bd29c0ef555edede7de615359",
+      "reason": "Published",
+      "status": "True",
+      "type": "InventoryWritten"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:50.956165246Z",
+      "message": "expect_deny=false internet=reachable metadata=unknown uid=0",
+      "reason": "ProbeInconclusive",
+      "status": "Unknown",
+      "type": "EgressVerified"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:52.785163536Z",
+      "reason": "NotBlocked",
+      "status": "False",
+      "type": "AgentBlocked"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:52.785163536Z",
+      "message": "attempt=1 duration=1.481490769s",
+      "reason": "ExitZero",
+      "status": "True",
+      "type": "AgentCompleted"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:55.329385081Z",
+      "message": "drift=false",
+      "reason": "PostVerification",
+      "status": "True",
+      "type": "ArtifactsCollected"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:53.696900043Z",
+      "message": "method=tree-hash gates=2",
+      "reason": "Unmodified",
+      "status": "True",
+      "type": "GateIntegrity"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:53.711715327Z",
+      "message": "no findings",
+      "reason": "Clean",
+      "status": "True",
+      "type": "BehaviorScanned"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:55.329385081Z",
+      "reason": "AllGatesPassed",
+      "status": "True",
+      "type": "Verified"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:55.329385081Z",
+      "reason": "WithinBudget",
+      "status": "False",
+      "type": "BudgetExceeded"
+    },
+    {
+      "last_transition_time": "2026-12-12T03:35:56.554824267Z",
+      "message": "remaining=0",
+      "reason": "NoSandboxesRemain",
+      "status": "True",
+      "type": "CleanupVerified"
+    }
+  ],
+  "cube_version_if_available": "0.7.3",
+  "duration": 21319468345,
+  "factory_result": "SUCCEEDED",
+  "factory_version": "1.0.0",
+  "hardening": {
+    "behavior": {
+      "findings": null,
+      "ruleset_version": "1",
+      "scanned_lines": 16,
+      "tripped": false
+    },
+    "egress_probe": {
+      "agent_uid": 0,
+      "agent_user": "root",
+      "canary": {
+        "decided": true,
+        "detail": "http_200",
+        "reachable": true,
+        "url": "https://example.com/"
+      },
+      "duration": 3201245558,
+      "expect_deny": false,
+      "metadata": {
+        "decided": false,
+        "detail": "curl_rc=7",
+        "reachable": false,
+        "url": "http://169.254.169.254/latest/meta-data/"
+      },
+      "notes": [
+        "the metadata probe was undecided (inconclusive): curl_rc=7"
+      ],
+      "probed_at": "2026-12-12T03:35:47.742129227Z",
+      "raw": "ESF_PROBE identity 0 root\nESF_PROBE canary reachable http_200\nESF_PROBE metadata unknown curl_rc=7"
+    },
+    "gate_integrity": {
+      "allowed": false,
+      "checked": true,
+      "gate_paths": [
+        "build.sh",
+        "test.sh"
+      ],
+      "method": "tree-hash"
+    }
+  },
+  "patch": "changes.patch",
+  "post_verification_patch": "verification/post-verification.patch",
+  "repository": "local:$ESF_REPO/testdata/e2e-repo-work",
+  "repository_kind": "local",
+  "requested_revision": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+  "resource_digest": "sha256:79e5a4d953b39cade0edc19b0de3d0415d79430b540ed92a1dac06d437cf8d52",
+  "resulting_sha_if_any": "9ef57c4e42c37a899aebf242f1d4ab645c038a47",
+  "run_id": "final-conformance-1",
+  "sandbox_id": "316ef4d593ee4403ac6c5ff2f48f77df",
+  "sandbox_provider": "cubesandbox",
+  "sandbox_template": "tpl-04b27f5683fa4e1380a58122",
+  "scope": "default",
+  "started_at": "2026-12-12T03:35:35.235355922Z",
+  "task_hash": "85400ceedea8a049a4431cc5cea6b18c1d01dd4656d1501ef3f0afe25d2ea06a",
+  "verification_mutated_tree": false,
+  "verification_profile": "default",
+  "verification_result": "SUCCESS",
+  "workflow_id": "factory-run-final-conformance-1",
+  "workflow_run_id": "01a26852-0439-7283-a9da-f97cba18e3ba"
+}

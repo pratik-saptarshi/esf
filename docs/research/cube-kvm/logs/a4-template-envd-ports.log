@@ -1,0 +1,17 @@
+2026/12/07 01:28:50 destroyed: 87c260b8dd3f4ce7bc11ec03d443c68c
+{
+    "requestID": "aeebf583-77c1-4ddf-908f-e693526dd87e",
+    "ret": {
+        "ret_code": 200,
+        "ret_msg": "success"
+    },
+    "job": {
+        "job_id": "fd17b269-6013-4f5e-a677-c4d665e49c77",
+        "template_id": "tpl-5be1bb08871b4adbbb31a70b",
+        "request_id": "aeebf583-77c1-4ddf-908f-e693526dd87e",
+        "attempt_no": 1,
+        "operation": "CREATE",
+        "status": "PENDING",
+        "phase": "PULLING"
+    }
+}

@@ -1,0 +1,16 @@
+Host marker service listening on 0.0.0.0:18080 (sandbox target http://192.168.5.1:18080)
+
+Template tpl-04b27f5683fa4e1380a58122: status=READY instanceType=cubebox networkType="tap" allowInternetAccess=unset
+
+=== scenario: default policy (no allowlist) ===
+  error: host probe: Post "http://49983-4ef8b00ad59b485a9357626940e25b04.cube.app/process.Process/Start": dial tcp: lookup 49983-4ef8b00ad59b485a9357626940e25b04.cube.app on 192.168.5.1:53: no such host
+
+=== scenario: explicit allow_out=[host] ===
+  error: host probe: Post "http://49983-f7c59264359b407182a96d18ecdceb75.cube.app/process.Process/Start": dial tcp: lookup 49983-f7c59264359b407182a96d18ecdceb75.cube.app on 192.168.5.1:53: no such host
+
+=== scenario: deny internet + allow_out=[host] ===
+  error: host probe: Post "http://49983-13db3263419348a4ab1f1f5abf946914.cube.app/process.Process/Start": dial tcp: lookup 49983-13db3263419348a4ab1f1f5abf946914.cube.app on 192.168.5.1:53: no such host
+
+
+NETPROBE FAILED: 3 scenario(s) behaved unexpectedly
+time="2026-12-07T01:36:31-06:00" level=fatal msg="exit status 1"
