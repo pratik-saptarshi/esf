@@ -2,7 +2,7 @@
 name = "esf-optional-tools"
 version = "1.0.0"
 requires-python = ">=3.11,<3.16"
-dependencies = ["esf-intake", "esf-brief-lab"]
+dependencies = ["esf-intake", "esf-brief-lab", "anyjev==0.3.0"]
 
 [tool.uv]
 package = false
