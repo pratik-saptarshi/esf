@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/mitkox/esf/internal/sandbox"
+	"golang.org/x/sys/unix"
 )
 
 // exitFilePath is where the in-sandbox wrapper records the command's
@@ -214,6 +215,10 @@ func mergedEnv(specEnv, cmdEnv map[string]string) []string {
 // WriteFile writes data at path inside the sandbox rootfs, creating
 // parent directories (mirroring cube's mkdir -p + write). The rootfs is
 // host-visible state, so this is a host-side operation (decision D4).
+// The write goes through the descriptor-anchored walk (anchored.go):
+// the rootfs contents are sandbox-mutable, and a path-based
+// resolve-then-write leaves a window in which a symlink swap
+// redirects the write outside the rootfs (esf#21).
 func (s *podmanSandbox) WriteFile(ctx context.Context, path string, data []byte) error {
 	if err := ctx.Err(); err != nil {
 		return err
@@ -221,37 +226,32 @@ func (s *podmanSandbox) WriteFile(ctx context.Context, path string, data []byte)
 	if strings.TrimSpace(path) == "" {
 		return fmt.Errorf("%w: write file path is required", ErrInvalidSpec)
 	}
-	target, err := resolveInRootfs(s.rootfs, path)
+	f, createdDirs, err := createFileInRootfs(s.rootfs, path)
 	if err != nil {
+		if errors.Is(err, errNotRegularFile) {
+			return fmt.Errorf("write file %s in sandbox %s: not a regular file", path, s.id)
+		}
+		if errors.Is(err, errCreateParentDir) {
+			return fmt.Errorf("create parent directory for %s in sandbox %s: %w", path, s.id, err)
+		}
 		return err
 	}
-	parent := filepath.Dir(target)
-	var newDirs []string
-	if s.provider != nil && strings.TrimSpace(s.provider.cfg.User) != "" && os.Geteuid() == 0 {
-		for cur := parent; cur != "" && cur != s.rootfs && !strings.HasPrefix(s.rootfs, cur); cur = filepath.Dir(cur) {
-			if _, err := os.Lstat(cur); os.IsNotExist(err) {
-				newDirs = append(newDirs, cur)
-			} else {
-				break
-			}
+	defer f.Close()
+	defer func() {
+		for _, d := range createdDirs {
+			d.Close()
 		}
-	}
-	if err := os.MkdirAll(parent, 0o755); err != nil {
-		return fmt.Errorf("create parent directory for %s in sandbox %s: %w", path, s.id, err)
-	}
-	if fi, err := os.Lstat(target); err == nil && !fi.Mode().IsRegular() {
-		return fmt.Errorf("write file %s in sandbox %s: not a regular file", path, s.id)
-	}
-	if err := os.WriteFile(target, data, 0o644); err != nil {
+	}()
+	if _, err := f.Write(data); err != nil {
 		return fmt.Errorf("write file %s in sandbox %s: %w", path, s.id, err)
 	}
 	if s.provider != nil && strings.TrimSpace(s.provider.cfg.User) != "" && os.Geteuid() == 0 {
 		uid, gid, err := s.resolveUserIDs(ctx)
 		if err == nil {
-			for _, d := range newDirs {
-				_ = os.Lchown(d, uid, gid)
+			for _, d := range createdDirs {
+				_ = unix.Fchown(int(d.Fd()), uid, gid)
 			}
-			_ = os.Lchown(target, uid, gid)
+			_ = unix.Fchown(int(f.Fd()), uid, gid)
 		}
 	}
 	return nil
@@ -344,19 +344,11 @@ func (s *podmanSandbox) ReadFile(ctx context.Context, path string) ([]byte, erro
 	if strings.TrimSpace(path) == "" {
 		return nil, fmt.Errorf("%w: read file path is required", ErrInvalidSpec)
 	}
-	target, err := resolveInRootfs(s.rootfs, path)
+	f, err := openFileInRootfs(s.rootfs, path)
 	if err != nil {
-		return nil, err
-	}
-	fi, err := os.Lstat(target)
-	if err != nil {
-		return nil, fmt.Errorf("read file %s in sandbox %s: %w", path, s.id, err)
-	}
-	if !fi.Mode().IsRegular() {
-		return nil, fmt.Errorf("read file %s in sandbox %s: not a regular file", path, s.id)
-	}
-	f, err := os.Open(target)
-	if err != nil {
+		if errors.Is(err, errNotRegularFile) {
+			return nil, fmt.Errorf("read file %s in sandbox %s: not a regular file", path, s.id)
+		}
 		return nil, fmt.Errorf("read file %s in sandbox %s: %w", path, s.id, err)
 	}
 	defer f.Close()
